@@ -1,16 +1,21 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
-    "target": "esnext",
-    "module": "esnext",
-    "moduleResolution": "bundler",
     "allowJs": true,
+    "baseUrl": "./lib",
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
     "jsx": "react",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "node",
     "noEmit": true,
+    "paths": {
+      "*": ["*", "lib/*"]
+    },
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "strict": true,
-    "isolatedModules": true,
-    "esModuleInterop": true
+    "target": "es5"
   },
-  "include": ["lib/**/*"]
+  "include": ["./lib/**/*.ts", "./lib/**/*.tsx", "./lib/**/*.js"]
 }

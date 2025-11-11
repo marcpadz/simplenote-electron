@@ -29,11 +29,13 @@ import data from './data/reducer';
 import settings from './settings/reducer';
 import simperium from './simperium/reducer';
 import ui from './ui/reducer';
+import aiChat from './ai-chat/reducer';
 
 import * as A from './action-types';
 
 const reducers = combineReducers<State, A.ActionType>({
   browser,
+  aiChat,
   data,
   settings,
   simperium,
@@ -42,6 +44,7 @@ const reducers = combineReducers<State, A.ActionType>({
 
 export type State = {
   browser: ReturnType<typeof browser>;
+  aiChat: ReturnType<typeof aiChat>;
   data: ReturnType<typeof data>;
   settings: ReturnType<typeof settings>;
   simperium: ReturnType<typeof simperium>;
@@ -67,7 +70,7 @@ export const makeStore = (
           },
         },
         composeEnhancers(
-          persistState('settings', {
+          persistState(['settings', 'aiChat'], {
             key: 'simpleNote',
             slicer: (path) => (state) => ({
               // Omit property from persisting

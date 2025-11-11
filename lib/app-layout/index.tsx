@@ -2,30 +2,31 @@ import React, { Component, Suspense } from 'react';
 import classNames from 'classnames';
 import { connect } from 'react-redux';
 
-import MenuBar from '../menu-bar';
-import NoteToolbar from '../note-toolbar';
-import RevisionSelector from '../revision-selector';
-import SearchField from '../search-field';
-import SimplenoteCompactLogo from '../icons/simplenote-compact';
-import NoteRevisions from '../note-revisions';
-import TransitionDelayEnter from '../components/transition-delay-enter';
-import actions from '../state/actions';
-import * as selectors from '../state/selectors';
+import MenuBar from 'menu-bar';
+import NoteToolbar from 'note-toolbar';
+import RevisionSelector from 'revision-selector';
+import SearchField from 'search-field';
+import SimplenoteCompactLogo from 'icons/simplenote-compact';
+import NoteRevisions from 'note-revisions';
+import TransitionDelayEnter from 'components/transition-delay-enter';
+import actions from 'state/actions';
+import * as selectors from 'state/selectors';
 
-import * as S from '../state';
-import * as T from '../types';
+import * as S from 'state';
+import * as T from 'types';
+import FloatingAiAssistant from 'ai-chat/floating-ai-assistant';
 
 const NoteList = React.lazy(
-  () => import(/* webpackChunkName: 'note-list' */ '../note-list')
+  () => import(/* webpackChunkName: 'note-list' */ 'note-list')
 );
 
 const NoteEditor = React.lazy(
-  () => import(/* webpackChunkName: 'note-editor' */ '../note-editor')
+  () => import(/* webpackChunkName: 'note-editor' */ 'note-editor')
 );
 
 const NotePreview = React.lazy(
   () =>
-    import(/* webpackChunkName: 'note-preview' */ '../components/note-preview')
+    import(/* webpackChunkName: 'note-preview' */ 'components/note-preview')
 );
 
 type StateProps = {
@@ -121,6 +122,7 @@ export class AppLayout extends Component<Props> {
         className={mainClasses}
         aria-hidden={isNavigationOpen ? true : undefined}
       >
+        <FloatingAiAssistant />
         <Suspense fallback={placeholder}>
           <aside
             aria-hidden={hiddenByRevisions}
